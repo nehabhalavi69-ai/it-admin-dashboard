@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IT Admin Dashboard</title>
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 15px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #content {
+            background: #1e293b;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>IT Admin Dashboard</h1>
+
+    <button onclick="showPage('Computer')">
+        Computer Management
+    </button>
+
+    <button onclick="showPage('Network')">
+        Network Management
+    </button>
+
+    <button onclick="showPage('User')">
+        User Management
+    </button>
+
+    <button onclick="showPage('Printer')">
+        Printer Management
+    </button>
+
+    <div id="content">
+        <h2>Welcome Admin</h2>
+        <p>Select any option.</p>
+    </div>
+
+    <script>
+let computers = [];
+function showPage(page) {
+    let content = document.getElementById("content");
+
+    if (page === "Computer") {
+        content.innerHTML = `
+        <h2>Computer Management</h2>
+        <input id="pcName" placeholder="Enter Computer Name">
+        <button onclick="addComputer()">Add Computer</button>
+        <h3>Computer List</h3>
+        <ul id="pcList"></ul>
+        `;
+        displayComputers();
+    } else if (page === "Network") {
+    content.innerHTML = `
+        <h2>Network Management</h2>
+        <input id="networkName" placeholder="Enter Network Name">
+        <button onclick="addNetwork()">Add Network</button>
+        <h3>Network List</h3>
+        <ul id="networkList"></ul>
+    `;
+    displayNetworks();
+
+} else {
+    content.innerHTML = "<h2>" + page +
+    " Management</h2><p>Welcome to " + page +
+    " Management.</p>";
+}
+    }
+
+function addComputer() {
+    let name = document.getElementById("pcName").value.trim();
+    if (name === "") return;
+    computers.push(name);
+    document.getElementById("pcName").value = "";
+    displayComputers();
+}
+
+function displayComputers() {
+    let list = document.getElementById("pcList");
+    list.innerHTML = "";
+
+    computers.forEach((name, index) => {
+        let li = document.createElement("li");
+        li.textContent = name + " ";
+
+        let btn = document.createElement("button");
+        btn.textContent = "Delete";
+        btn.onclick = function() {
+            computers.splice(index, 1);
+            displayComputers();
+        };
+
+        li.appendChild(btn);
+        list.appendChild(li);
+    });
+}let networks = [];
+
+function addNetwork() {
+    let name = document.getElementById("networkName").value.trim();
+    if (name === "") return;
+
+    networks.push(name);
+    document.getElementById("networkName").value = "";
+    displayNetworks();
+}
+
+function displayNetworks() {
+    let list = document.getElementById("networkList");
+    list.innerHTML = "";
+
+    networks.forEach((name, index) => {
+        let li = document.createElement("li");
+        li.textContent = name + " ";
+
+        let btn = document.createElement("button");
+        btn.textContent = "Delete";
+
+        btn.onclick = function() {
+            networks.splice(index, 1);
+            displayNetworks();
+        };
+
+        li.appendChild(btn);
+        list.appendChild(li);
+    });
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All-in-One IT Admin Dashboard</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101b30;
+  color: white;
+}
+header {
+  text-align: center;
+  padding: 25px;
+  background: #172c4b;
+}
+header h1 {
+  color: #38d9ff;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  gap: 15px;
+  padding: 20px;
+}
+.stat {
+  background: #223c5c;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+.container {
+  padding: 20px;
+}
+h2 {
+  color: #38d9ff;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 15px;
+}
+.card {
+  background: #203957;
+  border: 1px solid #345575;
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: .2s;
+}
+.card:hover {
+  background: #285477;
+  transform: translateY(-3px);
+}
+.card h3 {
+  color: #48dcff;
+}
+button {
+  background: #08bce7;
+  color: #10243b;
+  border: none;
+  padding: 10px 15px;
+  margin: 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #789;
+}
+textarea {
+  min-height: 90px;
+}
+#details {
+  background: #203957;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  min-height: 150px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #9bb;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>💻 IT Admin Dashboard</h1>
+<p>All-in-One IT Administrator Management System</p>
+</header>
+
+<div class="stats">
+  <div class="stat">
+    <h3>30</h3>
+    <p>Total Features</p>
+  </div>
+  <div class="stat">
+    <h3 id="ticketCount">0</h3>
+    <p>Help Desk Tickets</p>
+  </div>
+  <div class="stat">
+    <h3 id="status">Online</h3>
+    <p>Browser Connection</p>
+  </div>
+  <div class="stat">
+    <h3 id="clock">--:--:--</h3>
+    <p>Current Time</p>
+  </div>
+</div>
+
+<div class="container">
+
+<h2>💻 Computer Management</h2>
+<div class="grid" id="computer"></div>
+
+<h2>🌐 Network Management</h2>
+<div class="grid" id="network"></div>
+
+<h2>🖨️ Printer Management</h2>
+<div class="grid" id="printer"></div>
+
+<h2>👤 User Management</h2>
+<div class="grid" id="users"></div>
+
+<h2>⚙️ Advanced Management</h2>
+<div class="grid" id="advanced"></div>
+
+<h2>🤖 Smart Features</h2>
+<div class="grid" id="smart"></div>
+
+</div>
+
+<div id="details">
+<h2>Dashboard Information</h2>
+<p>Select any feature above to use it.</p>
+</div>
+
+<footer>
+All-in-One IT Administrator Dashboard | ICTSM Project
+</footer>
+
+<script>
+
+const modules = [
+{group:"computer", icon:"💻",name:" InformationSystem",desc:"Computer information"},
+{group:"computer", icon:"⚙️",name:"CPU Monitoring",desc:"CPU information"},
+{group:"computer", icon:"🧠",name:"RAM Monitoring",desc:"Memory information"},
+{group:"computer", icon:"💾",name:"Storage Management",desc:"Storage information"},
+{group:"computer", icon:"🖥️",name:"Operating System Details",desc:"OS and browser details"},
+
+{group:"network",icon:"🌐",name:"Network Monitoring",desc:"Connection status"},
+{group:"network",icon:"📡",name:"IP Address Details",desc:"Network address information"},
+{group:"network",icon:"📶",name:"Wi-Fi Status",desc:"Internet connection"},
+{group:"network",icon:"🔗",name:"Connected Devices",desc:"Device information"},
+{group:"network",icon:"🚀",name:"Network Speed Test",desc:"Network speed information"},
+
+{group:"printer",icon:"🖨️",name:"Printer Status",desc:"Printer status"},
+{group:"printer",icon:"📋",name:"Printer Information",desc:"Printer details"},
+{group:"printer",icon:"📄",name:"Print Queue",desc:"Print dialog"},
+{group:"printer",icon:"🔧",name:"Printer Troubleshooting",desc:"Printer checklist"},
+{group:"printer",icon:"📊",name:"Printer Management Report",desc:"Printer report"},
+
+{group:"users",icon:"🔐",name:"Admin Login",desc:"Admin login information"},
+{group:"users",icon:"👥",name:"User Registration",desc:"Register user"},
+{group:"users",icon:"👤",name:"User Management",desc:"User details"},
+{group:"users",icon:"🔑",name:"Password Management",desc:"Password safety"},
+{group:"users",icon:"📜",name:"Login History",desc:"Login records"},
+
+{group:"advanced",icon:"📁",name:"File Backup",desc:"Download backup"},
+{group:"advanced",icon:"♻️",name:"File Restore",desc:"Restore dashboard data"},
+{group:"advanced",icon:"🎫",name:"IT Help Desk",desc:"Create support ticket"},
+{group:"advanced",icon:"📝",name:"Quick Notes",desc:"Save notes"},
+{group:"advanced",icon:"📊",name:"Reports Management",desc:"Generate report"},
+
+{group:"smart",icon:"🎙️",name:"Voice Assistant",desc:"Voice commands"},
+{group:"smart",icon:"🤖",name:"AI Help Assistant",desc:"Basic help assistant"},
+{group:"smart",icon:"🛡️",name:"Security Management",desc:"Security checklist"},
+{group:"smart",icon:"🔔",name:"Automatic System Alerts",desc:"Connection alerts"},
+{group:"smart",icon:"📈",name:"Dashboard Analytics",desc:"Dashboard statistics"}
+];
+
+const details = document.getElementById("details");
+
+modules.forEach((m,index)=>{
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`
+    <h3>${m.icon} ${index+1}. ${m.name}</h3>
+    <p>${m.desc}</p>
+    <button>Open Feature</button>
+  `;
+  card.onclick=()=>openFeature(index);
+  document.getElementById(m.group).appendChild(card);
+});
+
+let tickets=JSON.parse(localStorage.getItem("tickets")||"[]");
+let users=JSON.parse(localStorage.getItem("adminUsers")||"[]");
+
+function saveTickets(){
+ localStorage.setItem("tickets",JSON.stringify(tickets));
+ document.getElementById("ticketCount").textContent=tickets.length;
+}
+
+saveTickets();
+
+function openFeature(index){
+
+ const m=modules[index];
+ let html=`<h2>${m.icon} ${m.name}</h2>`;
+
+ switch(index){
+
+ case 0:
+ html+=`
+ <p>Browser: ${navigator.userAgent}</p>
+ <p>Platform: ${navigator.platform}</p>
+ <p>Screen: ${screen.width} x ${screen.height}</p>`;
+ break;
+
+ case 1:
+ html+=`<p>CPU Cores: ${navigator.hardwareConcurrency || "Not available"}</p>
+ <p>Exact CPU usage requires a system monitoring application.</p>`;
+ break;
+
+ case 2:
+ html+=`<p>Device Memory: ${navigator.deviceMemory || "Not supported by this browser"} GB</p>
+ <p>Exact RAM usage is not available in a normal browser.</p>`;
+ break;
+
+ case 3:
+ html+=`<p>Storage estimate:</p><p id="storageInfo">Checking...</p>
+ <button onclick="checkStorage()">Check Storage</button>`;
+ break;
+
+ case 4:
+ html+=`<p>Platform: ${navigator.platform}</p>
+ <p>Language: ${navigator.language}</p>
+ <p>Browser: ${navigator.userAgent}</p>`;
+ break;
+
+ case 5:
+ html+=`<p>Internet: <b id="netStatus"></b></p>
+ <button onclick="checkNetwork()">Check Network</button>`;
+ break;
+
+ case 6:
+ html+=`<p>Browser-based IP lookup requires an external network service.</p>
+ <p>Use your computer's network settings to view its IP address.</p>`;
+ break;
+
+ case 7:
+ html+=`<p>Connection: ${navigator.onLine?"Online":"Offline"}</p>
+ <p>Wi-Fi name and signal strength are not exposed by normal browsers.</p>`;
+ break;
+
+ case 8:
+ html+=`<p>Connected device discovery requires operating-system network tools.</p>
+ <p>This dashboard does not scan your network.</p>`;
+ break;
+
+ case 9:
+ html+=`<p>Network speed testing needs an internet test server.</p>
+ <p>Browser connection type: ${navigator.connection?.effectiveType || "Not available"}</p>`;
+ break;
+
+ case 10:
+ html+=`<p>Printer status can be checked from Windows Settings → Bluetooth & devices → Printers & scanners.</p>
+ <button onclick="window.print()">Test Print Dialog</button>`;
+ break;
+
+ case 11:
+ html+=`<p>Connected printer details are managed by your operating system.</p>
+ <button onclick="window.print()">Open Print Dialog</button>`;
+ break;
+
+ case 12:
+ html+=`<p>Open the system print dialog to select a printer.</p>
+ <button onclick="window.print()">Open Print Queue / Print Dialog</button>`;
+ break;
+
+ case 13:
+ html+=`<p>Printer Troubleshooting Checklist</p>
+ <ul>
+ <li>Check power cable.</li>
+ <li>Check USB or network connection.</li>
+ <li>Check paper availability.</li>
+ <li>Check ink or toner.</li>
+ <li>Check printer driver.</li>
+ </ul>`;
+ break;
+
+ case 14:
+ html+=`<p>Printer report</p>
+ <button onclick="downloadText('Printer_Report.txt','Printer Management Report')">Download Report</button>`;
+ break;
+
+ case 15:
+ html+=`<p>Admin Login Demo</p>
+ <input id="loginName" placeholder="Username">
+ <input id="loginPass" type="password" placeholder="Password">
+ <button onclick="adminLogin()">Login</button>
+ <p id="loginResult"></p>
+ <p>Demo login: admin / admin123</p>`;
+ break;
+
+ case 16:
+ html+=`<p>User Registration</p>
+ <input id="newUser" placeholder="Username">
+ <input id="newPass" type="password" placeholder="Password">
+ <button onclick="registerUser()">Register</button>
+ <p id="userResult"></p>
+ <p>Demo only: credentials are not securely stored.</p>`;
+ break;
+
+ case 17:
+ html+=`<h3>Registered Users</h3><ul id="userList"></ul>`;
+ break;
+
+ case 18:
+ html+=`<p>Use a unique password for each account.</p>
+ <p>Never save real passwords in this demo dashboard.</p>
+ <p>Use a trusted password manager for real accounts.</p>`;
+ break;
+
+ case 19:
+ html+=`<h3>Login History</h3><ul id="historyList"></ul>`;
+ break;
+
+ case 20:
+ html+=`<p>Download dashboard backup.</p>
+ <button onclick="backupData()">Download Backup</button>`;
+ break;
+
+ case 21:
+ html+=`<p>Select a previous dashboard JSON backup.</p>
+ <input type="file" id="restoreFile" accept=".json">
+ <button onclick="restoreData()">Restore Backup</button>
+ <p id="restoreResult"></p>`;
+ break;
+
+ case 22:
+ html+=`<input id="ticketTitle" placeholder="Problem Title">
+ <textarea id="ticketDesc" placeholder="Describe problem"></textarea>
+ <button onclick="addTicket()">Create Ticket</button>
+ <h3>Tickets</h3><ul id="ticketList"></ul>`;
+ break;
+
+ case 23:
+ html+=`<textarea id="notes" placeholder="Write your notes"></textarea>
+ <button onclick="saveNotes()">Save Notes</button>
+ <p id="noteResult"></p>`;
+ break;
+
+ case 24:
+ html+=`<p>Total Tickets: ${tickets.length}</p>
+ <button onclick="makeReport()">Download Dashboard Report</button>`;
+ break;
+
+ case 25:
+ html+=`<p>Voice Assistant</p>
+ <button onclick="startVoice()">🎙️ Start Speaking</button>
+ <p id="voiceResult">Voice support depends on your browser.</p>`;
+ break;
+
+ case 26:
+ html+=`<p>Basic offline IT Help Assistant</p>
+ <input id="aiQuestion" placeholder="Ask an IT question">
+ <button onclick="askAssistant()">Ask</button>
+ <p id="aiAnswer"></p>`;
+ break;
+
+ case 27:
+ html+=`<h3>Security Checklist</h3>
+ <ul>
+ <li>Keep operating system updated.</li>
+ <li>Use antivirus protection.</li>
+ <li>Use strong passwords.</li>
+ <li>Enable firewall.</li>
+ <li>Keep backup copies.</li>
+ </ul>`;
+ break;
+
+ case 28:
+ html+=`<p>Connection alerts</p>
+ <p id="alertStatus">${navigator.onLine?"Internet Connected":"Internet Disconnected"}</p>
+ <button onclick="checkNetwork()">Check Alerts</button>`;
+ break;
+
+ case 29:
+ html+=`<h3>Dashboard Analytics</h3>
+ <p>Total Features: 30</p>
+ <p>Total Tickets: ${tickets.length}</p>
+ <p>Registered Demo Users: ${users.length}</p>
+ <p>Internet: ${navigator.onLine?"Online":"Offline"}</p>`;
+ break;
+ }
+
+ details.innerHTML=html;
+
+ if(index===17) displayUsers();
+ if(index===19) displayHistory();
+ if(index===22) displayTickets();
+ if(index===23) loadNotes();
+}
+
+function checkStorage(){
+ if(navigator.storage && navigator.storage.estimate){
+ navigator.storage.estimate().then(data=>{
+ document.getElementById("storageInfo").textContent=
+ "Used: "+(data.usage/1024/1024).toFixed(2)+
+ " MB | Available quota: "+
+ (data.quota/1024/1024).toFixed(2)+" MB";
+ });
+ }else{
+ document.getElementById("storageInfo").textContent="Not supported";
+ }
+}
+
+function checkNetwork(){
+ let s=navigator.onLine?"Online":"Offline";
+ document.getElementById("netStatus").textContent=s;
+ document.getElementById("alertStatus").textContent=s;
+}
+
+function registerUser(){
+ let name=document.getElementById("newUser").value.trim();
+ let pass=document.getElementById("newPass").value;
+ if(!name||!pass){alert("Enter username and password");return;}
+ if(users.some(u=>u.name===name)){alert("User already exists");return;}
+ users.push({name:name});
+ localStorage.setItem("adminUsers",JSON.stringify(users));
+ document.getElementById("userResult").textContent="Demo user registered!";
+}
+
+function displayUsers(){
+ let list=document.getElementById("userList");
+ list.innerHTML="";
+ users.forEach(u=>{
+ let li=document.createElement("li");
+ li.textContent=u.name;
+ list.appendChild(li);
+ });
+}
+
+function adminLogin(){
+ let name=document.getElementById("loginName").value;
+ let pass=document.getElementById("loginPass").value;
+ let ok=name==="admin" && pass==="admin123";
+ document.getElementById("loginResult").textContent=
+ ok?"Demo login successful":"Invalid login";
+ if(ok){
+ let h=JSON.parse(localStorage.getItem("loginHistory")||"[]");
+ h.push(new Date().toLocaleString());
+ localStorage.setItem("loginHistory",JSON.stringify(h));
+ }
+}
+
+function displayHistory(){
+ let list=document.getElementById("historyList");
+ list.innerHTML="";
+ let h=JSON.parse(localStorage.getItem("loginHistory")||"[]");
+ h.forEach(x=>{
+ let li=document.createElement("li");
+ li.textContent=x;
+ list.appendChild(li);
+ });
+}
+
+function addTicket(){
+ let title=document.getElementById("ticketTitle").value.trim();
+ let desc=document.getElementById("ticketDesc").value.trim();
+ if(!title||!desc){alert("Fill both fields");return;}
+ tickets.push({title,desc,date:new Date().toLocaleString()});
+ saveTickets();
+ displayTickets();
+}
+
+function displayTickets(){
+ let list=document.getElementById("ticketList");
+ if(!list)return;
+ list.innerHTML="";
+ tickets.forEach((t,i)=>{
+ let li=document.createElement("li");
+ li.textContent=t.title+" - "+t.date+" ";
+ let b=document.createElement("button");
+ b.textContent="Delete";
+ b.onclick=()=>{
+ tickets.splice(i,1);
+ saveTickets();
+ displayTickets();
+ };
+ li.appendChild(b);
+ list.appendChild(li);
+ });
+}
+
+function saveNotes(){
+ localStorage.setItem("adminNotes",document.getElementById("notes").value);
+ document.getElementById("noteResult").textContent="Notes Saved!";
+}
+
+function loadNotes(){
+ document.getElementById("notes").value=
+ localStorage.getItem("adminNotes")||"";
+}
+
+function backupData(){
+ let data={
+ tickets:tickets,
+ notes:localStorage.getItem("adminNotes")||"",
+ users:users
+ };
+ downloadText("IT_Admin_Backup.json",JSON.stringify(data,null,2));
+}
+
+function restoreData(){
+ let file=document.getElementById("restoreFile").files[0];
+ if(!file){alert("Select backup file");return;}
+ let reader=new FileReader();
+ reader.onload=()=>{
+ try{
+ let data=JSON.parse(reader.result);
+ if(!data||!Array.isArray(data.tickets)||
+ !Array.isArray(data.users)||
+ typeof data.notes!=="string")throw Error();
+ tickets=data.tickets;
+ users=data.users;
+ localStorage.setItem("adminNotes",data.notes);
+ localStorage.setItem("adminUsers",JSON.stringify(users));
+ saveTickets();
+ document.getElementById("restoreResult").textContent="Backup restored!";
+ }catch(e){
+ document.getElementById("restoreResult").textContent="Invalid backup file";
+ }
+ };
+ reader.readAsText(file);
+}
+
+function makeReport(){
+ let report="IT ADMIN DASHBOARD REPORT\n";
+ report+="Date: "+new Date().toLocaleString()+"\n";
+ report+="Total Tickets: "+tickets.length+"\n\n";
+ tickets.forEach(t=>{
+ report+=t.title+"\n"+t.desc+"\n"+t.date+"\n\n";
+ });
+ downloadText("IT_Report.txt",report);
+}
+
+function downloadText(name,content){
+ let blob=new Blob([content],{type:"text/plain"});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement("a");
+ a.href=url;
+ a.download=name;
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function askAssistant(){
+ let q=document.getElementById("aiQuestion").value.toLowerCase();
+ let answer="Please describe your IT problem in more detail.";
+ if(q.includes("printer"))answer="Check printer power, paper, cable and driver.";
+ else if(q.includes("network")||q.includes("internet"))answer="Check network cable, Wi-Fi and router connection.";
+ else if(q.includes("computer")||q.includes("pc"))answer="Check power supply, cables and system status.";
+ else if(q.includes("password"))answer="Use a strong and unique password.";
+ else if(q.includes("backup"))answer="Use File Backup to download your dashboard data.";
+ document.getElementById("aiAnswer").textContent=answer;
+}
+
+function startVoice(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){
+ document.getElementById("voiceResult").textContent=
+ "Voice recognition is not supported by this browser.";
+ return;
+ }
+ const recognition=new Speech();
+ recognition.lang="en-IN";
+ recognition.start();
+ recognition.onresult=e=>{
+ let text=e.results[0][0].transcript;
+ document.getElementById("voiceResult").textContent=text;
+ };
+ recognition.onerror=()=>{
+ document.getElementById("voiceResult").textContent="Voice recognition error.";
+ };
+}
+
+function updateClock(){
+ document.getElementById("clock").textContent=
+ new Date().toLocaleTimeString();
+}
+
+function updateStatus(){
+ document.getElementById("status").textContent=
+ navigator.onLine?"Online":"Offline";
+}
+
+window.addEventListener("online",updateStatus);
+window.addEventListener("offline",updateStatus);
+
+setInterval(updateClock,1000);
+setInterval(updateStatus,3000);
+updateClock();
+updateStatus();
+
+</script>
+</body>
+</html>
